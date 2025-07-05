@@ -1,0 +1,68 @@
+<!-- register/register.html -->
+{% extends "main/base.html" %}
+{% load static %}
+
+
+{% block title %}Créer un compte{% endblock %}
+
+{% block content %}
+<style>
+  .btn-primary:hover{
+    background-color: black;
+    color:aliceblue;
+
+  }
+</style>
+<div class="container">
+  {% if messages %}
+    <div class="row">
+      <div class="col-md-12">
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+  <form method="POST" class="row g-3">
+    <h1 class="Bienvenu">Création de compte</h1>
+    {% csrf_token %}
+    <div class="col-md-6">
+      {{ form.username.label_tag }}
+      {{ form.username }}
+    </div>
+    <div class="col-md-6">
+      {{ form.email.label_tag }}
+      {{ form.email }}
+    </div>
+    <div class="col-md-6">
+      {{ form.first_name.label_tag }}
+      {{ form.first_name }}
+    </div>
+    <div class="col-md-6">
+      {{ form.last_name.label_tag }}
+      {{ form.last_name }}
+    </div>
+    <div class="col-md-6">
+      {{ form.date_of_birth.label_tag }}
+      {{ form.date_of_birth }}
+    </div>
+    <div class="col-md-6">
+      {{ form.phone_number.label_tag }}
+      {{ form.phone_number }}
+    </div>
+    <div class="col-md-6">
+      {{ form.password1.label_tag }}
+      {{ form.password1 }}
+    </div>
+    <div class="col-md-6">
+      {{ form.password2.label_tag }}
+      {{ form.password2 }}
+    </div>
+    <div class="col-12">
+      <button type="submit" class=" button-success"><a href="/login">S'inscrire</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
